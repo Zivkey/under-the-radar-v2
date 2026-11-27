@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* Brand palette: black / grey / white only. */
+@theme {
+  --color-paper: #ffffff;
+  --color-mist: #f9f9f9;
+  --color-ink: #080808;
+  --color-ash: #828283;
+  --color-line: #d6d6d7;
+  --color-lime: #c8f956;
+
+  --font-sans: var(--font-heros), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-hand: var(--font-marker), "Comic Sans MS", cursive;
+
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade: fade 1.2s ease both;
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/*
+ * Page tone: the body background eases between paper, mist and ink as
+ * sections tagged with data-tone scroll into view (see ToneObserver).
+ */
+:root {
+  --bg: var(--color-paper);
+  --fg: var(--color-ink);
+  --fg-muted: var(--color-ash);
+}
+
+body[data-tone="mist"] {
+  --bg: var(--color-mist);
+}
+
+body[data-tone="ink"] {
+  --bg: var(--color-ink);
+  --fg: var(--color-paper);
+  --fg-muted: #9a9a97;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  transition:
+    background-color 0.8s ease,
+    color 0.8s ease;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
