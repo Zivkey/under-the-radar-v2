@@ -15,6 +15,9 @@ export const site = {
     { label: "Contact", href: "/contact" },
   ],
 
+  // Top-right call to action in the header.
+  cta: { label: "Book a call", href: "/contact" },
+
   // Cal.com booking link, e.g. "undertheradar/intro-call".
   calLink: process.env.NEXT_PUBLIC_CAL_LINK ?? "",
   email: "hello@example.com", // TODO: real contact email

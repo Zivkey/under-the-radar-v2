@@ -6,8 +6,8 @@ type Mode = "light" | "dark";
 
 // Frosted-glass panels: mostly see-through, so they pick up whatever is behind them.
 const modeClass: Record<Mode, string> = {
-  light: "[--hdr-bg:rgb(255_255_255/0.45)] [--hdr-fg:var(--color-ink)]",
-  dark: "[--hdr-bg:rgb(255_255_255/0.08)] [--hdr-fg:var(--color-paper)]",
+  light: "[--hdr-bg:rgb(255_255_255/0.45)] [--hdr-fg:var(--color-ink)] [--hdr-inv:var(--color-paper)]",
+  dark: "[--hdr-bg:rgb(255_255_255/0.08)] [--hdr-fg:var(--color-paper)] [--hdr-inv:var(--color-ink)]",
 };
 
 /** Luminance (0–1) of the first solid background under a point, skipping the header itself. */

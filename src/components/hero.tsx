@@ -35,6 +35,8 @@ export function Hero() {
     let slotH = 0;
     let gap = 0;
     let space = 0;
+    let kern = 0;
+    let closedKern = 0;
     let fit = 1; // shrinks the headline on narrow screens so the row with the footage fits
     const measure = () => {
       const fontSize = parseFloat(getComputedStyle(text).fontSize);
@@ -43,8 +45,11 @@ export function Hero() {
       slotW = slotH * aspect;
       gap = fontSize * 0.22;
       space = fontSize * 0.12; // half a word space, so the words don't fuse when the gap closes
+      kern = fontSize * 0.07; // the Y of "YouTube" opens away from the gap, so its side sits tighter
+      closedKern = fontSize * 0.05; // and tighter still once the gap has closed
       slot.style.width = `${slotW}px`;
-      slot.style.marginInline = `${gap}px`;
+      slot.style.marginLeft = `${gap}px`;
+      slot.style.marginRight = `${gap - kern}px`;
       fit = Math.min(1, (sticky.clientWidth * 0.92) / text.offsetWidth);
     };
 
@@ -57,7 +62,7 @@ export function Hero() {
     };
 
     const render = (p: number) => {
-      setHeaderHidden(p > 0.8 && section.getBoundingClientRect().bottom > 80);
+      setHeaderHidden(p > 0.8 && text.getBoundingClientRect().bottom > 80); // until the headline scrolls under it
       const vw = sticky.clientWidth;
       const vh = sticky.clientHeight;
       const zoom = smooth(clamp(p / 0.72)); // full screen → word-sized
@@ -65,7 +70,10 @@ export function Hero() {
 
       const k = 1 - close;
       slot.style.width = `${slotW * k}px`;
-      slot.style.marginInline = `${space + (gap - space) * k}px`;
+      // Once closed, "to" and "YouTube" read one word space apart like "Netflix" and "to".
+      const margin = space + (gap - space) * k;
+      slot.style.marginLeft = `${margin}px`;
+      slot.style.marginRight = `${margin - kern - closedKern * (1 - k)}px`;
 
       // Slot centre inside the headline (layout coordinates, unaffected by transforms).
       const cx = slot.offsetLeft + slot.offsetWidth / 2;
