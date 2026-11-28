@@ -4,33 +4,39 @@ import { HeaderShell } from "@/components/header-shell";
 import { Logo } from "@/components/logo";
 import { site } from "@/content/site";
 
-/** Shared look of the floating header panels; colours come from HeaderShell. */
-const headerPanel =
-  "pointer-events-auto bg-(--hdr-bg) text-(--hdr-fg) backdrop-blur-md transition-colors duration-500 ease-out";
-
+/**
+ * A24-style header: no bar or panels, just type on top of the page. Menu on
+ * the left, the mark in the middle, the call to action on the right. Colours
+ * come from HeaderShell, which flips them to suit the background underneath.
+ */
 export function SiteHeader() {
   return (
     <HeaderShell>
-      <div className="flex items-start justify-between gap-3 p-2.5 md:p-3">
-        <div className={`flex h-12 items-center gap-10 rounded-md pr-6 pl-4 ${headerPanel}`}>
-          <Link href="/" aria-label={`${site.name} home`} className="shrink-0">
-            <Logo className="h-[18px] w-auto md:h-5" />
-          </Link>
+      <div className="flex h-16 items-center justify-between gap-6 px-5 text-(--hdr-fg) transition-colors duration-500 ease-out md:h-[76px] md:px-9 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-[clamp(1.5rem,2.6vw,2.75rem)] text-[14px] tracking-[0.01em] uppercase">
+            {site.nav.map((item, i) => (
+              <li key={item.label} data-anim={i + 1}>
+                <Link href={item.href} className="pointer-events-auto transition-opacity hover:opacity-55">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-          <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-[clamp(1.25rem,2.4vw,2.75rem)] font-mono text-[12px] tracking-[0.04em] uppercase">
-              {site.nav.map((item) => (
-                <li key={item.label}>
-                  <Link href={item.href} className="opacity-70 transition-opacity hover:opacity-100">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+        <Link
+          href="/"
+          aria-label={`${site.name} home`}
+          data-anim="logo"
+          className="pointer-events-auto shrink-0 [--logo-h:18px] md:[--logo-h:22px]"
+        >
+          <Logo className="h-(--logo-h) w-auto" />
+        </Link>
+
+        <div data-anim="3" className="flex justify-end">
+          <HeaderCta />
         </div>
-
-        <HeaderCta />
       </div>
     </HeaderShell>
   );

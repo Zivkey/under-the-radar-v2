@@ -5,7 +5,6 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { Section } from "@/components/section";
 import { site } from "@/content/site";
 
-type Project = (typeof site.work)[number];
 
 const projects = site.work;
 const count = projects.length;
@@ -173,7 +172,6 @@ function Reel() {
                       {project.description}
                     </p>
                   ) : null}
-                  <ProjectMeta project={project} className="mt-[clamp(1.25rem,4vh,2.5rem)]" />
                 </Wipe>
               ))}
             </div>
@@ -248,38 +246,9 @@ function MobileList() {
               <span className="font-mono text-[11px] text-paper/45">{pad(i + 1)}</span>
               {project.client}
             </p>
-            <ProjectMeta project={project} className="mt-4" />
           </li>
         ))}
       </ol>
-    </div>
-  );
-}
-
-function ProjectMeta({ project, className = "" }: { project: Project; className?: string }) {
-  const meta = [project.year, project.category].filter(Boolean).join(", ");
-
-  return (
-    <div className={`flex items-center gap-4 ${className}`}>
-      {project.thumb ? (
-        <Image
-          src={project.thumb}
-          alt=""
-          width={45}
-          height={45}
-          className="size-11 shrink-0 rounded-[8px] object-cover"
-        />
-      ) : (
-        <span aria-hidden className="size-11 shrink-0 rounded-[8px] bg-graphite" />
-      )}
-      <div>
-        <p className="text-[15px]">{project.title}</p>
-        {meta ? (
-          <p className="mt-0.5 font-mono text-[10px] tracking-[0.08em] text-paper/45 uppercase">
-            {meta}
-          </p>
-        ) : null}
-      </div>
     </div>
   );
 }

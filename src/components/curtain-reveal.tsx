@@ -7,7 +7,16 @@ import { useEffect, useRef, type ReactNode } from "react";
  * reaches the bottom of the screen, then stays pinned while the second slides
  * up over it. The pinned section recedes and darkens as it is covered.
  */
-export function CurtainReveal({ under, over }: { under: ReactNode; over: ReactNode }) {
+export function CurtainReveal({
+  under,
+  over,
+  underBg = "bg-ink",
+}: {
+  under: ReactNode;
+  over: ReactNode;
+  /** Colour behind the receding section: match its own background so the edges stay seamless. */
+  underBg?: string;
+}) {
   const underRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const shadeRef = useRef<HTMLDivElement>(null);
@@ -72,11 +81,11 @@ export function CurtainReveal({ under, over }: { under: ReactNode; over: ReactNo
 
   return (
     <div className="relative">
-      <div ref={underRef} className="sticky z-0 overflow-hidden bg-ink">
+      <div ref={underRef} className={`sticky z-0 overflow-hidden ${underBg}`}>
         <div ref={innerRef} className="origin-[50%_80%] will-change-transform">
           {under}
         </div>
-        <div ref={shadeRef} aria-hidden className="pointer-events-none absolute inset-0 bg-ink opacity-0" />
+        <div ref={shadeRef} aria-hidden data-tint className="pointer-events-none absolute inset-0 bg-ink opacity-0" />
       </div>
       <div ref={overRef} className="relative z-10 overflow-hidden rounded-t-[clamp(20px,2.5vw,36px)] shadow-[0_-40px_80px_-30px_rgb(0_0_0/0.45)]">
         {over}

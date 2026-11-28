@@ -14,13 +14,16 @@ export default function ContactPage() {
     <>
       <main>
         <Section tone="paper" className="bg-paper pt-40 pb-32 md:pt-48">
-          <Indented>
-            <h1 className="max-w-[20em] text-[clamp(2rem,3.6vw,4.25rem)] leading-[1.05] tracking-[-0.03em]">
+          <div className="mx-auto flex max-w-[1120px] flex-col items-center px-5 text-center">
+            <h1 className="max-w-[20em] text-[clamp(2rem,3.6vw,4.25rem)] leading-[1.05] tracking-[-0.03em] text-balance">
               {site.contact.title[0]} {site.contact.title[1]}
             </h1>
-            <p className="mt-6 max-w-[560px] text-[clamp(1rem,1.25vw,1.3rem)] leading-[1.45] text-ash">
+            <p className="mt-6 max-w-[560px] text-[clamp(1rem,1.25vw,1.3rem)] leading-[1.45] text-balance text-ash">
               {site.contact.text}
             </p>
+          </div>
+
+          <Indented>
 
             <div
               id="book"

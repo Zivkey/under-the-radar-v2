@@ -73,10 +73,55 @@ body {
   }
 }
 
-/* Set by the hero while its headline holds the screen. */
-html[data-hide-header] header {
-  translate: 0 -100%;
-  opacity: 0;
+/*
+ * Header show/hide, after A24: the bar stays put and each item lifts and fades
+ * on its own short, staggered timing. Hiding runs right to left with the mark
+ * last; showing brings the mark first, then the items. Hidden when the header
+ * has data-hidden (scrolling down) or the hero sets data-hide-header on <html>.
+ */
+header [data-anim] {
+  --y: 0px;
+  --opacity: 1;
+  --delay: 0s;
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94); /* ease-out quad */
+  transform: translateY(var(--y));
+  opacity: var(--opacity);
+  transition:
+    transform 0.15s var(--ease) var(--delay),
+    opacity 0.15s var(--ease) var(--delay);
+  will-change: transform, opacity;
+}
+header [data-anim="1"] { --delay: 0.24s; }
+header [data-anim="2"] { --delay: 0.23s; }
+header [data-anim="3"] { --delay: 0.22s; }
+header [data-anim="4"] { --delay: 0.21s; }
+header [data-anim="5"] { --delay: 0.2s; }
+header [data-anim="logo"] { transition-duration: 0.2s; }
+
+:is(header[data-hidden], html[data-hide-header] header) [data-anim] {
+  --y: calc(-0.75 * var(--logo-h, 22px));
+  --opacity: 0;
+  --ease: cubic-bezier(0.55, 0.085, 0.68, 0.53); /* ease-in quad */
+}
+:is(header[data-hidden], html[data-hide-header] header) [data-anim] * {
+  pointer-events: none !important;
+}
+:is(header[data-hidden], html[data-hide-header] header) [data-anim="1"] { --delay: 0.05s; }
+:is(header[data-hidden], html[data-hide-header] header) [data-anim="2"] { --delay: 0.04s; }
+:is(header[data-hidden], html[data-hide-header] header) [data-anim="3"] { --delay: 0.03s; }
+:is(header[data-hidden], html[data-hide-header] header) [data-anim="4"] { --delay: 0.02s; }
+:is(header[data-hidden], html[data-hide-header] header) [data-anim="5"] { --delay: 0.01s; }
+:is(header[data-hidden], html[data-hide-header] header) [data-anim="logo"] {
+  --y: calc(-0.5 * var(--logo-h, 22px));
+  --delay: 0.25s;
+}
+/* Keyboard users always get the menu back. */
+header:focus-within [data-anim] {
+  --y: 0px;
+  --opacity: 1;
+}
+header:focus-within [data-anim] * {
+  pointer-events: auto !important;
 }
 
 /* Menu links glide to their section; Next keeps page-to-page navigation instant. */

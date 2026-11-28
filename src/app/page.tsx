@@ -15,7 +15,7 @@ export default function Home() {
         <Statement />
         <OurWork />
         {/* The black Latest section slides up over the pinned Services section. */}
-        <CurtainReveal under={<MinuteMatter />} over={<LatestWork />} />
+        <CurtainReveal under={<MinuteMatter />} underBg="bg-mist" over={<LatestWork />} />
         <Remarkable />
       </main>
       <SiteFooter />
