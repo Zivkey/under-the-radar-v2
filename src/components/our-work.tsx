@@ -20,7 +20,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
  */
 export function OurWork() {
   return (
-    <Section tone="mist" id="work" className="relative z-10 bg-cloud text-graphite">
+    <Section tone="ink" id="work" className="relative z-10 bg-ink text-paper">
       <Reel />
       <MobileList />
     </Section>
@@ -115,7 +115,7 @@ function Reel() {
                   ref={(node) => {
                     cardRefs.current[i] = node;
                   }}
-                  className="absolute inset-0 origin-top overflow-hidden rounded-[22px] bg-white will-change-transform"
+                  className="absolute inset-0 origin-top overflow-hidden rounded-[22px] bg-graphite will-change-transform"
                   style={{ zIndex: i }}
                 >
                   <div
@@ -138,7 +138,7 @@ function Reel() {
                       shadeRefs.current[i] = node;
                     }}
                     aria-hidden
-                    className="absolute inset-0 bg-cloud opacity-0"
+                    className="absolute inset-0 bg-ink opacity-0"
                   />
                 </div>
               ))}
@@ -151,10 +151,10 @@ function Reel() {
               <h2 className="text-[clamp(1.6rem,2vw,2.2rem)] leading-none font-light tracking-[-0.02em]">
                 Our work
               </h2>
-              <p className="flex items-center gap-[0.3em] text-[15px] leading-none text-graphite">
+              <p className="flex items-center gap-[0.3em] text-[15px] leading-none text-paper">
                 <span>[</span>
                 <Roller active={active} items={projects.map((_, i) => pad(i + 1))} />
-                <span className="text-silver">/ {pad(count)}</span>
+                <span className="text-paper/45">/ {pad(count)}</span>
                 <span>]</span>
               </p>
             </div>
@@ -169,7 +169,7 @@ function Reel() {
               {projects.map((project, i) => (
                 <Wipe key={project.client} shown={i === active}>
                   {project.description ? (
-                    <p className="max-w-[460px] text-[clamp(13px,min(1vw,1.9vh),16px)] leading-[1.45] text-smoke">
+                    <p className="max-w-[460px] text-[clamp(13px,min(1vw,1.9vh),16px)] leading-[1.45] text-paper/60">
                       {project.description}
                     </p>
                   ) : null}
@@ -234,7 +234,7 @@ function MobileList() {
       <ol className="mt-10 flex flex-col gap-10">
         {projects.map((project, i) => (
           <li key={project.client}>
-            <figure className="relative aspect-video overflow-hidden rounded-[22px] bg-white">
+            <figure className="relative aspect-video overflow-hidden rounded-[22px] bg-graphite">
               <Image
                 src={project.image}
                 alt={`${project.client} — ${project.title}`}
@@ -245,7 +245,7 @@ function MobileList() {
               />
             </figure>
             <p className="mt-5 flex items-baseline gap-3 text-[1.5rem] tracking-[-0.02em]">
-              <span className="font-mono text-[11px] text-silver">{pad(i + 1)}</span>
+              <span className="font-mono text-[11px] text-paper/45">{pad(i + 1)}</span>
               {project.client}
             </p>
             <ProjectMeta project={project} className="mt-4" />
@@ -270,12 +270,12 @@ function ProjectMeta({ project, className = "" }: { project: Project; className?
           className="size-11 shrink-0 rounded-[8px] object-cover"
         />
       ) : (
-        <span aria-hidden className="size-11 shrink-0 rounded-[8px] bg-[#e8e8ed]" />
+        <span aria-hidden className="size-11 shrink-0 rounded-[8px] bg-graphite" />
       )}
       <div>
         <p className="text-[15px]">{project.title}</p>
         {meta ? (
-          <p className="mt-0.5 font-mono text-[10px] tracking-[0.08em] text-silver uppercase">
+          <p className="mt-0.5 font-mono text-[10px] tracking-[0.08em] text-paper/45 uppercase">
             {meta}
           </p>
         ) : null}

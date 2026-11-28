@@ -22,7 +22,10 @@ export default function ContactPage() {
               {site.contact.text}
             </p>
 
-            <div className="mt-16 overflow-hidden rounded-md border border-line bg-white md:mt-20">
+            <div
+              id="book"
+              className="mt-16 scroll-mt-24 overflow-hidden rounded-md border border-line bg-white md:mt-20"
+            >
               <CalEmbed calLink={site.calLink} />
             </div>
 
@@ -44,7 +47,7 @@ export default function ContactPage() {
           </Indented>
         </Section>
       </main>
-      <SiteFooter showTicket={false} />
+      <SiteFooter cta={{ label: site.ticket.ctaOnContact, href: "#book" }} />
     </>
   );
 }

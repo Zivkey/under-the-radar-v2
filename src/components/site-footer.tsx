@@ -6,7 +6,12 @@ import { site } from "@/content/site";
  * Footer: the ticket pitch, a solid 3D UTR in the spirit of a studio ident,
  * then one compact row of links.
  */
-export function SiteFooter({ showTicket = true }: { showTicket?: boolean }) {
+export function SiteFooter({
+  cta = { label: site.ticket.cta, href: "/contact" },
+}: {
+  /** Where the ticket's button leads; the contact page points it at its own calendar. */
+  cta?: { label: string; href: string };
+}) {
   return (
     <footer
       data-tone="ink"
@@ -15,22 +20,18 @@ export function SiteFooter({ showTicket = true }: { showTicket?: boolean }) {
       {/* Stage: ticket pitch on the left, the UTR block on the right */}
       <div className="relative mx-auto grid max-w-[1680px] items-end gap-12 px-5 pt-[clamp(4rem,9vh,6.5rem)] md:grid-cols-[1fr_1.15fr] md:gap-16 md:px-[5vw]">
         <div className="relative z-10 self-center">
-          {showTicket ? (
-            <>
-              <p className="text-[clamp(1.6rem,2.9vw,3.4rem)] leading-[1.08] tracking-[-0.03em]">
-                {site.ticket.title[0]}
-                <br />
-                {site.ticket.title[1]}
-              </p>
-              <p className="mt-4 max-w-[360px] text-[15px] leading-[1.4] text-paper/65">{site.ticket.text}</p>
-              <Link
-                href="/contact"
-                className="mt-8 inline-block rounded-full bg-paper px-6 py-3 text-[15px] text-ink transition-opacity hover:opacity-85"
-              >
-                {site.ticket.cta}
-              </Link>
-            </>
-          ) : null}
+          <p className="text-[clamp(1.6rem,2.9vw,3.4rem)] leading-[1.08] tracking-[-0.03em]">
+            {site.ticket.title[0]}
+            <br />
+            {site.ticket.title[1]}
+          </p>
+          <p className="mt-4 max-w-[360px] text-[15px] leading-[1.4] text-paper/65">{site.ticket.text}</p>
+          <Link
+            href={cta.href}
+            className="mt-8 inline-block rounded-full bg-paper px-6 py-3 text-[15px] text-ink transition-opacity hover:opacity-85"
+          >
+            {cta.label}
+          </Link>
         </div>
 
         {/* Sits on the divider below and runs off the right edge, like a set piece on a stage */}
@@ -99,3 +100,4 @@ export function SiteFooter({ showTicket = true }: { showTicket?: boolean }) {
     </footer>
   );
 }
+

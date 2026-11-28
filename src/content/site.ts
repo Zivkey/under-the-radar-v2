@@ -122,6 +122,8 @@ export const site = {
     title: ["Your ticket to", "cinema-quality."],
     text: "Four weeks from kickoff to a film your audience will actually finish. Book a call and we’ll show you how.",
     cta: "Book a call",
+    // On the contact page the button points back up to the calendar instead.
+    ctaOnContact: "Pick a time",
   },
 
   contact: {
