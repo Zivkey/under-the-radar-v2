@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { HeaderShell } from "@/components/header-shell";
 import { Logo } from "@/components/logo";
-import { ReserveButton } from "@/components/reserve-button";
 import { site } from "@/content/site";
 
 /** Shared look of the floating header panels; colours come from HeaderShell. */
@@ -11,7 +10,7 @@ const headerPanel =
 export function SiteHeader() {
   return (
     <HeaderShell>
-      <div className="flex items-start justify-between gap-6 p-2.5 md:p-3">
+      <div className="flex items-start p-2.5 md:p-3">
         <div className={`flex h-12 items-center gap-10 rounded-md pr-6 pl-4 ${headerPanel}`}>
           <Link href="/" aria-label={`${site.name} home`} className="shrink-0">
             <Logo className="h-[18px] w-auto md:h-5" />
@@ -29,8 +28,6 @@ export function SiteHeader() {
             </ul>
           </nav>
         </div>
-
-        <ReserveButton className={headerPanel} />
       </div>
     </HeaderShell>
   );

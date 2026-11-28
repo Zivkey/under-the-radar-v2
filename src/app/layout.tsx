@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Permanent_Marker } from "next/font/google";
+import { Agentation } from "agentation";
+import { Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site-header";
 import { ToneObserver } from "@/components/tone-observer";
@@ -22,13 +23,6 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// Hand-lettered labels on the VHS tapes.
-const marker = Permanent_Marker({
-  variable: "--font-marker",
-  weight: "400",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
   title: {
     default: `${site.name} — Cinema-quality video in four weeks`,
@@ -41,12 +35,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${heros.variable} ${geistMono.variable} ${marker.variable} antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${heros.variable} ${geistMono.variable} antialiased`}
     >
       <body className="min-h-dvh font-sans">
         <ToneObserver />
         <SiteHeader />
         {children}
+        {/* Dev-only visual feedback toolbar for AI agents (bottom-right). */}
+        {process.env.NODE_ENV === "development" && <Agentation appName="Under the Radar" />}
       </body>
     </html>
   );

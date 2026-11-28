@@ -1,33 +1,26 @@
-import { Section } from "@/components/section";
+import { Indented, Section } from "@/components/section";
 import { site } from "@/content/site";
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** Statement and a quiet two-column list of benefits. */
 export function MinuteMatter() {
   return (
-    <Section tone="mist" id="services" className="relative z-10 bg-mist py-32 text-ink md:py-44">
-      <div className="mx-auto w-full max-w-[1680px] px-5 md:px-[5vw]">
-        <div className="md:mr-[6vw]">
-          <p className="max-w-[24em] text-[clamp(1.75rem,3.5vw,4.25rem)] leading-[1.12] tracking-[-0.025em]">
-            {site.minute.text}
-          </p>
+    <Section tone="mist" id="services" className="relative z-10 bg-mist py-[clamp(5rem,12vh,8.5rem)] text-ink">
+      <Indented>
+        <p className="max-w-[20em] text-[clamp(1.6rem,2.9vw,3.4rem)] leading-[1.12] tracking-[-0.025em]">
+          {site.minute.text}
+        </p>
 
-          {/* Their attention on one side, you on the other. */}
-          <div aria-hidden className="mt-16 text-[13px] uppercase md:mt-20 md:text-[15px]">
-            <span className="inline-block bg-lime px-6 pt-3 pb-2">Them</span>
-            <div className="flex h-11 items-center justify-end bg-lime px-3">You</div>
-          </div>
-
-          <ul className="mt-20 grid gap-x-6 sm:grid-cols-2 md:mt-24">
-            {site.minute.benefits.map((benefit) => (
-              <li
-                key={benefit}
-                className="border-b border-[#888889] py-6 text-[clamp(1.05rem,1.45vw,1.55rem)] first:border-t sm:nth-2:border-t"
-              >
-                {benefit}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+        <ol className="mt-[clamp(3rem,8vh,5rem)] grid gap-x-8 sm:grid-cols-2">
+          {site.minute.benefits.map((benefit, i) => (
+            <li key={benefit} className="flex items-baseline gap-4 border-t border-line py-4 md:py-5">
+              <span className="text-[13px] text-ash">{pad(i + 1)}</span>
+              <span className="text-[clamp(1.05rem,1.3vw,1.35rem)]">{benefit}</span>
+            </li>
+          ))}
+        </ol>
+      </Indented>
     </Section>
   );
 }

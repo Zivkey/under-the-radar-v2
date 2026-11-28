@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CalEmbed } from "@/components/cal-embed";
-import { Section } from "@/components/section";
+import { Indented, Section } from "@/components/section";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/content/site";
 
@@ -13,12 +13,12 @@ export default function ContactPage() {
   return (
     <>
       <main>
-        <Section tone="paper" className="px-5 pt-40 pb-32 md:px-10 md:pt-48">
-          <div className="mx-auto max-w-[1100px]">
-            <h1 className="mx-auto max-w-[900px] text-center text-[clamp(2.75rem,7vw,7rem)] leading-[0.98] tracking-[-0.045em] text-balance">
-              {site.contact.title[0]} <span className="whitespace-nowrap">{site.contact.title[1]}</span>
+        <Section tone="paper" className="bg-paper pt-40 pb-32 md:pt-48">
+          <Indented>
+            <h1 className="max-w-[20em] text-[clamp(2rem,3.6vw,4.25rem)] leading-[1.05] tracking-[-0.03em]">
+              {site.contact.title[0]} {site.contact.title[1]}
             </h1>
-            <p className="mx-auto mt-8 max-w-[560px] text-center text-[clamp(1.05rem,1.4vw,1.3rem)] leading-[1.45] text-ash">
+            <p className="mt-6 max-w-[560px] text-[clamp(1rem,1.25vw,1.3rem)] leading-[1.45] text-ash">
               {site.contact.text}
             </p>
 
@@ -41,7 +41,7 @@ export default function ContactPage() {
                 </span>
               </a>
             </div>
-          </div>
+          </Indented>
         </Section>
       </main>
       <SiteFooter showTicket={false} />

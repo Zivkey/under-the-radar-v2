@@ -12,15 +12,8 @@ export const site = {
     { label: "About", href: "/#about" },
     { label: "Services", href: "/#services" },
     { label: "Latest", href: "/#latest" },
-    { label: "Careers", href: "/contact" }, // TODO: careers page
     { label: "Contact", href: "/contact" },
   ],
-
-  reserve: {
-    label: "Reserve your spot",
-    note: "4 slots left for January", // TODO: real availability
-    href: "/contact",
-  },
 
   // Cal.com booking link, e.g. "undertheradar/intro-call".
   calLink: process.env.NEXT_PUBLIC_CAL_LINK ?? "",
@@ -46,7 +39,8 @@ export const site = {
   statement: {
     text: "At UnderTheRadar, we believe unforgettable video shouldn’t take months. Which is why we produce your video in just four weeks.",
     from: "Kickoff",
-    to: "Full Brand",
+    span: "4 weeks",
+    to: "Full brand",
   },
 
   // TODO: reference projects copied from the mock-up (Koto's work). Replace with UTR projects.
@@ -95,21 +89,16 @@ export const site = {
     ],
   },
 
-  // The VHS shelf. TODO: placeholder titles until the archive is decided.
-  tapes: [
-    { title: "Brand Film", runtime: "T-120" },
-    { title: "Launch Day", runtime: "T-60" },
-    { title: "Founder Story", runtime: "T-90" },
-    { title: "Product Demo", runtime: "T-30" },
-    { title: "Docu Ep. 01", runtime: "T-120" },
-    { title: "Docu Ep. 02", runtime: "T-120" },
-    { title: "Showreel 2026", runtime: "T-180" },
-    { title: "Behind the Scenes", runtime: "T-60" },
-    { title: "Case Study", runtime: "T-90" },
-    { title: "Ad Cut 30s", runtime: "T-30" },
-    { title: "YouTube Series", runtime: "T-160" },
-    { title: "Event Recap", runtime: "T-60" },
-    { title: "Testimonials", runtime: "T-90" },
+  // "Latest" carousel. TODO: real projects and stills.
+  latest: [
+    { title: "Brand Film", client: "Apple", year: "2026", length: "2:40", image: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1000&h=620&fit=crop&q=70&auto=format", alt: "Photographer on a cliff above a sea of clouds" },
+    { title: "Launch Day", client: "Peloton", year: "2026", length: "1:30", image: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1000&h=620&fit=crop&q=70&auto=format", alt: "Clapperboard held up against an open sky" },
+    { title: "Founder Story", client: "Calendly", year: "2025", length: "6:12", image: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1000&h=620&fit=crop&q=70&auto=format", alt: "Projector throwing a beam of light through haze" },
+    { title: "Product Demo", client: "Asana", year: "2025", length: "0:45", image: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1000&h=620&fit=crop&q=70&auto=format", alt: "Cinema entrance lit in red neon at night" },
+    { title: "Docu Ep. 01", client: "Expo", year: "2025", length: "12:08", image: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=1000&h=620&fit=crop&q=70&auto=format", alt: "Audience watching a film in a dark theatre" },
+    { title: "Showreel", client: "Under the Radar", year: "2026", length: "1:58", image: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=1000&h=620&fit=crop&q=70&auto=format", alt: "Vintage film reels and projector equipment" },
+    { title: "Season Opener", client: "Brooklyn Brewery", year: "2025", length: "3:20", image: "/images/hero.jpg", alt: "Skier carving down a bright snowy slope" },
+    { title: "Rebrand Film", client: "Instagram", year: "2024", length: "2:05", image: "/images/work/instagram.jpg", alt: "Instagram wordmark over a snowboarder on a slope" },
   ],
 
   remarkable: {
@@ -124,8 +113,6 @@ export const site = {
       { name: "Brooklyn Brewery", logo: "/images/clients/brooklyn-brewery.svg", width: 362, height: 362, size: 64 },
       { name: "Calendly", logo: "/images/clients/calendly.svg", width: 154, height: 32, size: 30 },
     ],
-    from: "IDEA",
-    to: "FILM",
   },
 
   ticket: {

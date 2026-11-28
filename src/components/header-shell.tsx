@@ -10,7 +10,7 @@ const modeClass: Record<Mode, string> = {
   dark: "[--hdr-bg:rgb(255_255_255/0.08)] [--hdr-fg:var(--color-paper)]",
 };
 
-/** Reads the first solid background colour under a point, skipping the header itself. */
+/** Luminance (0–1) of the first solid background under a point, skipping the header itself. */
 function backgroundAt(x: number, y: number, header: HTMLElement) {
   for (const el of document.elementsFromPoint(x, y)) {
     if (header.contains(el)) continue;
@@ -18,7 +18,7 @@ function backgroundAt(x: number, y: number, header: HTMLElement) {
     if (!match) continue;
     const [r, g, b, a = 1] = match.map(Number);
     if (a < 0.5) continue;
-    return { el, luminance: (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 };
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
   }
   return null;
 }
@@ -26,13 +26,11 @@ function backgroundAt(x: number, y: number, header: HTMLElement) {
 /**
  * Koto-style floating header: no bar, just small frosted panels on top of the
  * page. Type turns white over dark backgrounds and black over light ones, read
- * from the actual colour underneath. Hidden over sections marked
- * data-header="hidden" (the intro).
+ * from the actual colour underneath. Always on screen.
  */
 export function HeaderShell({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
   const [mode, setMode] = useState<Mode>("light");
-  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
     let frame = 0;
@@ -41,11 +39,8 @@ export function HeaderShell({ children }: { children: ReactNode }) {
       const header = ref.current;
       if (!header) return;
       const y = header.offsetHeight / 2;
-      const hit = backgroundAt(window.innerWidth / 2, y, header);
-      if (hit) {
-        setMode(hit.luminance < 0.5 ? "dark" : "light");
-        setHidden(Boolean(hit.el.closest('[data-header="hidden"]')));
-      }
+      const luminance = backgroundAt(window.innerWidth / 2, y, header);
+      if (luminance !== null) setMode(luminance < 0.5 ? "dark" : "light");
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -53,19 +48,20 @@ export function HeaderShell({ children }: { children: ReactNode }) {
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    // The page background eases between tones; re-read once it settles.
+    document.body.addEventListener("transitionend", onScroll);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      document.body.removeEventListener("transitionend", onScroll);
     };
   }, []);
 
   return (
     <header
       ref={ref}
-      className={`pointer-events-none fixed inset-x-0 top-0 z-50 transition-[translate,opacity] duration-500 ease-out ${modeClass[mode]} ${
-        hidden ? "-translate-y-full opacity-0" : ""
-      }`}
+      className={`pointer-events-none fixed inset-x-0 top-0 z-50 transition-[translate,opacity] duration-500 ease-out ${modeClass[mode]}`}
     >
       {children}
     </header>

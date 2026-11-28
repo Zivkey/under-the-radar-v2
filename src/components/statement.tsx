@@ -1,5 +1,5 @@
-import { Section } from "@/components/section";
-import { Timeline } from "@/components/timeline";
+import { Indented, Section } from "@/components/section";
+import { BracketCaption } from "@/components/bracket-caption";
 import { site } from "@/content/site";
 
 export function Statement() {
@@ -7,18 +7,19 @@ export function Statement() {
     <Section
       tone="paper"
       id="about"
-      className="relative z-10 flex min-h-dvh flex-col justify-center bg-paper py-28 text-ink"
+      className="relative z-10 bg-paper pt-[clamp(5rem,12vh,8.5rem)] pb-[clamp(6.5rem,16vh,11rem)] text-ink"
     >
-      <div className="mx-auto w-full max-w-[1680px] px-5 md:px-[5vw]">
-        <p className="max-w-[16.5em] text-[clamp(2rem,4.4vw,5.25rem)] leading-[1.1] tracking-[-0.025em]">
+      <Indented>
+        <p className="max-w-[20em] text-[clamp(1.6rem,2.9vw,3.4rem)] leading-[1.12] tracking-[-0.025em]">
           {site.statement.text}
         </p>
-        <Timeline
+        <BracketCaption
           from={site.statement.from}
+          span={site.statement.span}
           to={site.statement.to}
-          className="mt-[clamp(5rem,14vh,10rem)] md:mr-[4vw]"
+          className="mt-[clamp(3rem,8vh,5rem)]"
         />
-      </div>
+      </Indented>
     </Section>
   );
 }

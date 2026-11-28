@@ -48,7 +48,16 @@ export function Hero() {
       fit = Math.min(1, (sticky.clientWidth * 0.92) / text.offsetWidth);
     };
 
+    // The header steps aside while the finished headline holds the screen.
+    let headerHidden = false;
+    const setHeaderHidden = (hide: boolean) => {
+      if (hide === headerHidden) return;
+      headerHidden = hide;
+      document.documentElement.toggleAttribute("data-hide-header", hide);
+    };
+
     const render = (p: number) => {
+      setHeaderHidden(p > 0.8 && section.getBoundingClientRect().bottom > 80);
       const vw = sticky.clientWidth;
       const vh = sticky.clientHeight;
       const zoom = smooth(clamp(p / 0.72)); // full screen → word-sized
@@ -139,6 +148,7 @@ export function Hero() {
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", start);
+      setHeaderHidden(false);
       visibility.disconnect();
       resize.disconnect();
     };
@@ -148,7 +158,6 @@ export function Hero() {
     <section
       ref={sectionRef}
       data-tone="paper"
-      data-header="hidden"
       className="relative h-[280vh] bg-paper text-ink motion-reduce:h-dvh"
     >
       <div ref={stickyRef} className="sticky top-0 flex h-dvh items-center justify-center overflow-hidden">
@@ -168,7 +177,7 @@ export function Hero() {
           </span>
         </h1>
 
-        <div ref={mediaRef} aria-hidden className="absolute top-0 left-0 size-full overflow-hidden bg-ink">
+        <div ref={mediaRef} aria-hidden className="absolute top-0 left-0 size-full overflow-hidden">
           {video ? (
             <video
               className="size-full object-cover"
