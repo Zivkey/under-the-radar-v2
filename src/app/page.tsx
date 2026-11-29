@@ -1,4 +1,3 @@
-import { CurtainReveal } from "@/components/curtain-reveal";
 import { Hero } from "@/components/hero";
 import { MinuteMatter } from "@/components/minute-matter";
 import { OurWork } from "@/components/our-work";
@@ -14,8 +13,8 @@ export default function Home() {
         <Hero />
         <Statement />
         <OurWork />
-        {/* The black Latest section slides up over the pinned Services section. */}
-        <CurtainReveal under={<MinuteMatter />} underBg="bg-mist" over={<LatestWork />} />
+        <MinuteMatter />
+        <LatestWork />
         <Remarkable />
       </main>
       <SiteFooter />

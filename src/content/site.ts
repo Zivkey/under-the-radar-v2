@@ -18,8 +18,8 @@ export const site = {
   // Top-right call to action in the header.
   cta: { label: "Book a call", href: "/contact" },
 
-  // Cal.com booking link, e.g. "undertheradar/intro-call".
-  calLink: process.env.NEXT_PUBLIC_CAL_LINK ?? "",
+  // Cal.com booking link (cal.com/utr/call); NEXT_PUBLIC_CAL_LINK overrides it.
+  calLink: process.env.NEXT_PUBLIC_CAL_LINK || "utr/call",
   email: "hello@example.com", // TODO: real contact email
 
   socials: [
@@ -41,9 +41,6 @@ export const site = {
 
   statement: {
     text: "At UnderTheRadar, we believe unforgettable video shouldn’t take months. Which is why we produce your video in just four weeks.",
-    from: "Kickoff",
-    span: "4 weeks",
-    to: "Full brand",
   },
 
   // TODO: reference projects copied from the mock-up (Koto's work). Replace with UTR projects.
@@ -128,6 +125,6 @@ export const site = {
 
   contact: {
     title: ["Your ticket to", "cinema-quality"],
-    text: "Pick a time for a 30-minute intro call. We’ll talk about your brand, your audience and what a four-week production looks like for you.",
+    text: "Check availability below",
   },
 } as const;

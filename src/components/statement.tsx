@@ -1,5 +1,4 @@
-import { Indented, Section } from "@/components/section";
-import { BracketCaption } from "@/components/bracket-caption";
+import { Section } from "@/components/section";
 import { site } from "@/content/site";
 
 export function Statement() {
@@ -7,21 +6,15 @@ export function Statement() {
     <Section
       tone="paper"
       id="about"
-      // Pull up over the empty half-screen under the centred hero headline (two
-      // lines of the hero's type size), so the statement follows it closely.
-      className="relative z-10 mt-[calc((2.04*clamp(2.4rem,9.6vw,12rem)_-_100dvh)/2_+_clamp(2.5rem,6vh,4rem))] bg-paper pt-[clamp(5rem,12vh,8.5rem)] pb-[clamp(6.5rem,16vh,11rem)] text-ink"
+      // Starts below the hero's last screen, so the finished headline holds the
+      // screen on its own and the statement only arrives on further scroll.
+      className="relative z-10 bg-paper pt-[clamp(5rem,12vh,8.5rem)] pb-[clamp(11rem,36vh,20rem)] text-ink"
     >
-      <Indented>
-        <p className="max-w-[20em] text-[clamp(1.6rem,2.9vw,3.4rem)] leading-[1.12] tracking-[-0.025em]">
+      <div className="mx-auto max-w-[1120px] px-5">
+        <p className="mx-auto max-w-[20em] text-center text-[clamp(1.6rem,2.9vw,3.4rem)] leading-[1.12] tracking-[-0.025em] text-balance">
           {site.statement.text}
         </p>
-        <BracketCaption
-          from={site.statement.from}
-          span={site.statement.span}
-          to={site.statement.to}
-          className="mt-[clamp(3rem,8vh,5rem)]"
-        />
-      </Indented>
+      </div>
     </Section>
   );
 }
