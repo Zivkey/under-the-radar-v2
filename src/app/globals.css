@@ -14,6 +14,9 @@
   --color-smoke: #6e6e73;
   --color-silver: #86868b;
 
+  /* A24's footer link hover grey */
+  --color-stone: #b2ada6;
+
   --font-sans: var(--font-heros), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
@@ -128,5 +131,13 @@ header:focus-within [data-anim] * {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+/* Client logo ticker (Remarkable): the track holds the logos twice over, so
+   sliding it by half loops seamlessly. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
 }

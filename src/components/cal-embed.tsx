@@ -15,7 +15,8 @@ export function CalEmbed({ calLink }: { calLink: string }) {
         hideEventTypeDetails: false,
         layout: "month_view",
         cssVarsPerTheme: {
-          light: { "cal-brand": "#0e0e0e" },
+          // Outline and column dividers one step darker than cal.com's default, the same grey for both.
+          light: { "cal-brand": "#0e0e0e", "cal-border-booker": "#d1d1d6", "cal-border-subtle": "#d1d1d6" },
           dark: { "cal-brand": "#fafafa" },
         },
       });

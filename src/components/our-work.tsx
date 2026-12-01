@@ -15,7 +15,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 /**
  * Work showcase cut like a film. The section pins while you scroll; each next
  * film wipes up over the last one (which sinks back and fades), the title
- * and counter roll like a slot reel, and the story wipes in beside the frame.
+ * rolls like a slot reel, and the story wipes in to the left of the frame.
  */
 export function OurWork() {
   return (
@@ -104,7 +104,31 @@ function Reel() {
   return (
     <div ref={trackRef} className="relative hidden md:block" style={{ height: `${count * 100 + 40}vh` }}>
       <div className="sticky top-0 flex h-dvh items-center px-[1.6vw] pt-[6vh]">
-        <div className="grid w-full grid-cols-[auto_minmax(300px,1fr)] items-stretch gap-[clamp(2rem,4vw,5rem)]">
+        <div className="grid w-full grid-cols-[minmax(300px,1fr)_auto] items-stretch gap-[clamp(2rem,4vw,5rem)]">
+          {/* Story column */}
+          <div className="flex min-w-0 flex-col pb-10">
+            <h2 className="text-[clamp(1.6rem,2vw,2.2rem)] leading-none font-light tracking-[-0.02em]">
+              Our work
+            </h2>
+
+            <Roller
+              active={active}
+              items={projects.map((project) => project.client)}
+              className="mt-2 text-[clamp(1.6rem,2vw,2.2rem)] font-light tracking-[-0.02em] whitespace-nowrap text-paper/55"
+            />
+
+            <div className="mt-auto grid">
+              {projects.map((project, i) => (
+                <Wipe key={project.client} shown={i === active}>
+                  {project.description ? (
+                    <p className="max-w-[460px] text-[clamp(13px,min(1vw,1.9vh),16px)] leading-[1.45] text-paper/60">
+                      {project.description}
+                    </p>
+                  ) : null}
+                </Wipe>
+              ))}
+            </div>
+          </div>
           {/* Frame */}
           <div style={{ width: "min(62vw, calc(68vh * 16 / 9))" }}>
             <div className="relative aspect-video">
@@ -123,14 +147,23 @@ function Reel() {
                     }}
                     className="absolute inset-0 will-change-transform"
                   >
-                    <Image
-                      src={project.image}
-                      alt={`${project.client} — ${project.title}`}
-                      fill
-                      sizes="62vw"
-                      className="object-cover"
-                      priority={i === 0}
-                    />
+                    {project.images.length > 0 ? (
+                      <Flicker
+                        images={project.images}
+                        alt={`${project.client} — ${project.title}`}
+                        playing={i === active}
+                        priority={i === 0}
+                      />
+                    ) : (
+                      <Image
+                        src={project.image}
+                        alt={`${project.client} — ${project.title}`}
+                        fill
+                        sizes="62vw"
+                        className="object-cover"
+                        priority={i === 0}
+                      />
+                    )}
                   </div>
                   <span
                     ref={(node) => {
@@ -144,42 +177,47 @@ function Reel() {
             </div>
           </div>
 
-          {/* Story column */}
-          <div className="flex min-w-0 flex-col pb-10">
-            <div className="flex items-baseline justify-between gap-6">
-              <h2 className="text-[clamp(1.6rem,2vw,2.2rem)] leading-none font-light tracking-[-0.02em]">
-                Our work
-              </h2>
-              <p className="flex items-center gap-[0.3em] text-[15px] leading-none text-paper">
-                <span>[</span>
-                <Roller active={active} items={projects.map((_, i) => pad(i + 1))} />
-                <span className="text-paper/45">/ {pad(count)}</span>
-                <span>]</span>
-              </p>
-            </div>
-
-            <Roller
-              active={active}
-              items={projects.map((project) => project.client)}
-              className="mt-[clamp(1.5rem,6vh,4rem)] text-[clamp(2rem,2.8vw,3.25rem)] tracking-[-0.03em] whitespace-nowrap"
-            />
-
-            <div className="mt-auto grid">
-              {projects.map((project, i) => (
-                <Wipe key={project.client} shown={i === active}>
-                  {project.description ? (
-                    <p className="max-w-[460px] text-[clamp(13px,min(1vw,1.9vh),16px)] leading-[1.45] text-paper/60">
-                      {project.description}
-                    </p>
-                  ) : null}
-                </Wipe>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
     </div>
   );
+}
+
+/**
+ * A stack of stills that hard-cuts from one to the next, like a flipbook,
+ * while its project is the one on screen (A24 cats-in-cinema style).
+ */
+function Flicker({
+  images,
+  alt,
+  playing,
+  priority,
+}: {
+  images: readonly string[];
+  alt: string;
+  playing: boolean;
+  priority: boolean;
+}) {
+  const [shown, setShown] = useState(0);
+
+  useEffect(() => {
+    if (!playing || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setShown((n) => (n + 1) % images.length), 450);
+    return () => window.clearInterval(timer);
+  }, [playing, images.length]);
+
+  return images.map((src, n) => (
+    <Image
+      key={src}
+      src={src}
+      alt={n === shown ? alt : ""}
+      fill
+      sizes="62vw"
+      className="object-cover"
+      style={{ opacity: n === shown ? 1 : 0 }}
+      priority={priority && n === 0}
+    />
+  ));
 }
 
 /** One-line slot reel: the items sit in a column and roll to the active one. */

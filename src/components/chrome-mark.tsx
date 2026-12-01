@@ -1,43 +1,18 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
 
 /**
- * Pre-rendered chrome UTR (three.js, bevelled extrusion of the logo, studio
- * reflections). Slides in from the left the first time the footer comes into view.
+ * Rendered chrome UTR on black, cropped so the letters stand on the footer line.
+ * The black backdrop is blended away against the dark footer (lighten), so no
+ * edge shows.
  */
 export function ChromeMark() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShown(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.25 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <div
-      ref={ref}
-      className="transition-[translate,opacity] duration-[1600ms] ease-(--ease-cinema)"
-      style={{ translate: shown ? "0 0" : "-45% 0", opacity: shown ? 1 : 0 }}
-    >
+    <div className="mix-blend-lighten">
       <Image
-        src="/images/utr-chrome.webp"
+        src="/images/utr-chrome-glossy.webp"
         alt=""
-        width={1491}
-        height={670}
+        width={1725}
+        height={718}
         sizes="(min-width: 768px) 55vw, 95vw"
         className="block h-auto w-full"
       />

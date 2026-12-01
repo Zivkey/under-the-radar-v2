@@ -59,12 +59,10 @@ const fragmentShader = /* glsl */ `
 /**
  * Images on the inside of a slowly turning cylinder: they curve in from one
  * edge, flatten at the centre and fade away round the other. Rendered with
- * WebGL so the bend is perfectly smooth. The centred image's title shows
- * underneath.
+ * WebGL so the bend is perfectly smooth.
  */
 export function CurvedReel({ items, className = "" }: { items: ReelItem[]; className?: string }) {
   const stageRef = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
   const [height, setHeight] = useState(520);
 
   useEffect(() => {
@@ -107,28 +105,17 @@ export function CurvedReel({ items, className = "" }: { items: ReelItem[]; class
     };
 
     let offset = 0;
-    let current = -1;
     const cards: Card[] = [];
 
     const draw = () => {
       const ring = items.length * step;
-      let best = 0;
-      let bestAbs = Infinity;
       cards.forEach((card, i) => {
         let angle = (((i * step - offset) % ring) + ring) % ring;
         if (angle > ring / 2) angle -= ring;
         card.material.uniforms.uAngle.value = angle;
         card.mesh.visible = Math.abs(angle) - cardAngle / 2 < half + 0.02;
-        if (Math.abs(angle) < bestAbs) {
-          bestAbs = Math.abs(angle);
-          best = i;
-        }
       });
       renderer.render(scene, camera);
-      if (best !== current) {
-        current = best;
-        setActive(best);
-      }
     };
 
     for (const item of items) {
@@ -244,8 +231,6 @@ export function CurvedReel({ items, className = "" }: { items: ReelItem[]; class
     };
   }, [items]);
 
-  const item = items[active];
-
   return (
     <div className={className}>
       <div
@@ -255,11 +240,6 @@ export function CurvedReel({ items, className = "" }: { items: ReelItem[]; class
         className="relative w-full overflow-hidden"
         style={{ height }}
       />
-
-      <div key={active} className="mt-6 flex animate-fade flex-col items-center text-center">
-        <p className="text-[clamp(1.4rem,2.2vw,2.4rem)] leading-[1.1] tracking-[-0.02em]">{item.title}</p>
-        {item.subtitle ? <p className="mt-2 text-[15px] text-paper/55 md:text-[17px]">{item.subtitle}</p> : null}
-      </div>
     </div>
   );
 }

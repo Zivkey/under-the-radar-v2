@@ -23,10 +23,9 @@ export const site = {
   email: "hello@example.com", // TODO: real contact email
 
   socials: [
-    { label: "Instagram", href: "#" }, // TODO: real profile links
-    { label: "YouTube", href: "#" },
+    { label: "YouTube", href: "#" }, // TODO: real profile links
     { label: "X", href: "#" },
-    { label: "LinkedIn", href: "#" },
+    { label: "Instagram", href: "#" },
   ],
 
   // The footage lands between lineTwoBefore and lineTwoAfter.
@@ -43,42 +42,55 @@ export const site = {
     text: "At UnderTheRadar, we believe unforgettable video shouldn’t take months. Which is why we produce your video in just four weeks.",
   },
 
-  // TODO: reference projects copied from the mock-up (Koto's work). Replace with UTR projects.
   work: [
     {
-      client: "Instagram",
-      title: "A new mark with old memories",
+      client: "SuperPower",
+      title: "Post-production partner",
       year: "2026",
-      category: "Social media",
+      category: "Health",
+      href: "https://www.youtube.com/@superpowerpresents",
       description:
-        "There are parts of Instagram that will never change. It will always remain a platform for creators to experiment, find, and share their voice. But the Instagram of today has pushed far beyond what it once was. With that growth comes the opportunity to build for the future—and double down on what matters most. The Instagram Design Team came to us to do just that: to reimagine a globally recognized wordmark, bring it in line with an evolving brand system, and ensure it stands the test of time.",
-      image: "/images/work/instagram.jpg",
-      thumb: "/images/work/instagram-thumb.jpg",
+        "Superpower set out to change how people take care of their health, with 100+ biomarkers from a single blood draw and a plan built around the results. Trusted by more than 64,000 members, they brought us in as their post-production partner while the channel grows. Our focus is on films that match the quality of the science behind them. Easy for anyone to follow, impossible to forget.",
+      image: "/images/work/superpower/01.webp",
+      // Stills that flick through while the project is on screen.
+      images: [
+        "/images/work/superpower/01.webp",
+        "/images/work/superpower/02.webp",
+        "/images/work/superpower/03.webp",
+        "/images/work/superpower/04.webp",
+        "/images/work/superpower/05.webp",
+        "/images/work/superpower/06.webp",
+      ] as readonly string[],
+      thumb: undefined,
     },
     {
-      client: "Amazon",
-      title: "Global brand transformation",
-      year: "2025",
-      category: "Marketplaces",
+      client: "Flow Ninja",
+      title: "Their story on YouTube",
+      year: "2026",
+      category: "Web studio",
+      href: "https://www.youtube.com/watch?v=qmybSF8KqBM" as string | undefined,
       description:
-        "An 18-month project across 15 markets and more than 50 sub-brands. With Amazon XCM we modernized the brand’s core assets, a warmer smile, a flexible new typeface and a unified palette, so the brand could move at Amazon speed with clarity and consistency, and put design at the heart and the forefront of the company. Our focus was on restoring clarity and confidence. A shared system linking every sub-brand back to the parent. One system, strong enough to carry across 50+ lines of business, flexible enough to stretch across global markets, audiences and teams. The goal was to make Amazon feel unified again, and recapture the magic of finding exactly what you need, exactly when you need it.",
-      image: "/images/work/amazon.jpg",
+        "After a decade of building websites for companies like Upwork and Checkout.com, Flow Ninja sets out to tell its story on YouTube. Together we go through every step, from the strategy behind it to the day it launches.",
+      image: "/images/work/flow-ninja.webp",
+      images: [] as readonly string[],
       thumb: "/images/work/amazon-thumb.jpg",
     },
     {
-      client: "Microsoft Copilot+PC",
-      title: "A new era of PCs",
-      year: "2024",
-      category: "Tech",
+      client: "The Stronger Human",
+      title: "A movement channel",
+      year: "2026",
+      category: "Fitness",
+      href: "https://www.youtube.com/watch?v=Cl-ZxESkEEA&t=44s" as string | undefined,
       description:
-        "Microsoft’s latest flagship is Copilot+PC, a new class of computers powered by Copilot. Pushing the technology to new heights, they asked us to create a brand identity that signals a new era in personal computing – redefining AI by showing its practical power and everyday impact.",
-      image: "/images/work/microsoft.jpg",
+        "The Stronger Human, a movement channel in a crowded fitness world, sets out to stand for something different. We help shape what that is, then take every video through post-production, launch and growth.",
+      image: "/images/work/stronger-human.webp",
+      images: [] as readonly string[],
       thumb: "/images/work/microsoft-thumb.jpg" as string | undefined,
     },
   ],
 
   minute: {
-    text: "A person giving you ten minutes of their time is saying no to everything else they could be doing. Make the experience worth remembering, and they will pay you back in ways nothing else can.",
+    text: "Make ten minutes of someone’s time worth remembering, and they’ll pay you back in ways nothing else can.",
     benefits: [
       "Earn customer trust",
       "Spend less to grow",
@@ -102,25 +114,32 @@ export const site = {
   ],
 
   remarkable: {
-    title: ["Remarkable ideas for", "remarkable brands."],
+    title: ["Remarkable ideas for", "remarkable companies."],
     text: "A creative space for creative people whose quality isn’t driven by luck. It is shaped by working with talent behind Netflix productions and household-name brands producing the best work humanly possible.",
     // SVG logos; width/height are the viewBox, `size` the display height in px (optically balanced).
+    // `logo` entries are image files (width/height = intrinsic size, `size` = display height in px,
+    // optically balanced); `wordmark` entries are set in type in the named face.
     clients: [
-      { name: "Apple", logo: "/images/clients/apple.svg", width: 814, height: 1000, size: 44 },
-      { name: "Expo", logo: "/images/clients/expo.svg", width: 71, height: 20, size: 30 },
-      { name: "Asana", logo: "/images/clients/asana.svg", width: 1000, height: 198, size: 26 },
-      { name: "Peloton", logo: "/images/clients/peloton.svg", width: 841, height: 257, size: 30 },
-      { name: "Brooklyn Brewery", logo: "/images/clients/brooklyn-brewery.svg", width: 362, height: 362, size: 64 },
-      { name: "Calendly", logo: "/images/clients/calendly.svg", width: 154, height: 32, size: 30 },
-    ],
+      { name: "SuperPower", logo: "/images/clients/superpower.svg", width: 163, height: 21, size: 24 },
+      { name: "Flow Ninja", logo: "/images/clients/flow-ninja.svg", width: 135, height: 22, size: 26 },
+      { name: "Consulting.com", wordmark: "Consulting", suffix: ".com", face: "tiempos", size: 32 },
+      { name: "The Stronger Human", logo: "/images/clients/the-stronger-human.webp", width: 600, height: 540, size: 68 },
+      { name: "Propaganda", wordmark: "Propaganda", face: "forbes", size: 30 },
+    ] as readonly ({ name: string; size: number } & (
+      | { logo: string; width: number; height: number; wordmark?: undefined }
+      | {
+          wordmark: string;
+          suffix?: string;
+          face: "tiempos" | "forbes";
+          logo?: undefined;
+        }
+    ))[],
   },
 
   ticket: {
     title: ["Your ticket to", "cinema-quality."],
-    text: "Four weeks from kickoff to a film your audience will actually finish. Book a call and we’ll show you how.",
+    text: "UnderTheRadar clients earn trust faster, spend less to grow, stand out from the crowd, win new markets and look 10x bigger, all in four weeks.",
     cta: "Book a call",
-    // On the contact page the button points back up to the calendar instead.
-    ctaOnContact: "Pick a time",
   },
 
   contact: {

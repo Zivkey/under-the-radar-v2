@@ -38,6 +38,11 @@ export function Hero() {
     let kern = 0;
     let closedKern = 0;
     let fit = 1; // shrinks the headline on narrow screens so the row with the footage fits
+    // Once the headline has formed it rises towards the top, and the next
+    // section is pulled up by `pull` px so it arrives right underneath it.
+    let finalTop = 0;
+    let pull = 0;
+    const STATEMENT_GAP = 24; // between the risen headline and the top of the next section
     const measure = () => {
       const fontSize = parseFloat(getComputedStyle(text).fontSize);
       const aspect = clamp(sticky.clientWidth / sticky.clientHeight, 0.9, 1.9);
@@ -51,6 +56,11 @@ export function Hero() {
       slot.style.marginLeft = `${gap}px`;
       slot.style.marginRight = `${gap - kern}px`;
       fit = Math.min(1, (sticky.clientWidth * 0.92) / text.offsetWidth);
+
+      const vh = sticky.clientHeight;
+      finalTop = Math.max(96, vh * 0.14);
+      pull = Math.max(0, vh - finalTop - text.offsetHeight * fit - STATEMENT_GAP);
+      section.style.marginBottom = `${-pull}px`;
     };
 
     // The header steps aside while the finished headline holds the screen.
@@ -61,8 +71,22 @@ export function Hero() {
       document.documentElement.toggleAttribute("data-hide-header", hide);
     };
 
+    // Rise progress follows the real scroll position (not the eased one), in
+    // step with the next section sliding up, so the two never overlap.
+    const riseAt = () => {
+      const total = section.offsetHeight - sticky.clientHeight;
+      if (total <= 0 || pull <= 0) return 1;
+      const goal = clamp(-section.getBoundingClientRect().top / total);
+      const start = 1 - pull / total;
+      return clamp((goal - start) / (1 - start));
+    };
+
     const render = (p: number) => {
-      setHeaderHidden(p > 0.8 && text.getBoundingClientRect().bottom > 80); // until the headline scrolls under it
+      const rise = riseAt();
+      // The header steps aside while the headline forms and rises, and again
+      // whenever the headline scrolls up underneath it.
+      const box = text.getBoundingClientRect();
+      setHeaderHidden((p > 0.8 && rise < 1) || (box.top < 72 && box.bottom > 0));
       const vw = sticky.clientWidth;
       const vh = sticky.clientHeight;
       const zoom = smooth(clamp(p / 0.72)); // full screen → word-sized
@@ -85,7 +109,9 @@ export function Hero() {
       const startScale = Math.max(vw / (slotW * fit), vh / (slotH * fit)) * 1.02;
       const scale = fit * Math.pow(startScale, 1 - zoom);
       const dx = (vw / 2 - originX) * (1 - zoom);
-      const dy = (vh / 2 - originY) * (1 - zoom);
+      // Where the finished headline's top edge sits before rising, then lift it to finalTop.
+      const restingTop = text.offsetTop + cy * (1 - fit);
+      const dy = (vh / 2 - originY) * (1 - zoom) + (finalTop - restingTop) * rise;
 
       text.style.transformOrigin = `${cx}px ${cy}px`;
       text.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`;
