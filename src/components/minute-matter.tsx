@@ -8,7 +8,7 @@ export function MinuteMatter() {
   return (
     <Section tone="mist" id="services" className="relative z-10 bg-mist py-[clamp(5rem,12vh,8.5rem)] text-ink">
       <Indented>
-        <p className="max-w-[20em] text-[clamp(1.6rem,2.9vw,3.4rem)] leading-[1.12] tracking-[-0.025em]">
+        <p className="max-w-[20em] text-[clamp(1.6rem,2.9vw,3.4rem)] leading-[1.12] tracking-[-0.025em] text-balance">
           {site.minute.text}
         </p>
 

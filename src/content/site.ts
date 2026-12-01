@@ -20,7 +20,7 @@ export const site = {
 
   // Cal.com booking link (cal.com/utr/call); NEXT_PUBLIC_CAL_LINK overrides it.
   calLink: process.env.NEXT_PUBLIC_CAL_LINK || "utr/call",
-  email: "hello@example.com", // TODO: real contact email
+  email: "ilija@undertheradar.agency",
 
   socials: [
     { label: "YouTube", href: "#" }, // TODO: real profile links
