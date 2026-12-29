@@ -1,21 +1,17 @@
-import { CurvedReel } from "@/components/curved-reel";
 import { Section } from "@/components/section";
-import { site } from "@/content/site";
+import { SelectedWork } from "@/components/selected-work";
+import "./latest-work.css";
 
-const items = site.latest.map((project) => ({
-  src: project.image,
-  alt: project.alt,
-  title: project.title,
-  subtitle: `${project.client} · ${project.year}`,
-}));
-
-/** Latest work on a slowly turning curved wall, filling the screen. */
+/**
+ * Latest work as a row of clear CD cases (the agency's SelectedWork package, WebGL2),
+ * in a pale grey room (added to the package): click, drag, arrows or keys to browse; the case in the
+ * middle opens its film. The section is one screen tall with the shelf in the middle;
+ * `cdw-utr` (latest-work.css) sizes the shelf and quiets the caption.
+ */
 export function LatestWork() {
   return (
-    <Section tone="ink" id="latest" className="relative z-10 overflow-hidden bg-ink text-paper">
-      <div className="flex min-h-dvh flex-col justify-center py-[clamp(3rem,7vh,5rem)]">
-        <CurvedReel items={items} />
-      </div>
+    <Section tone="mist" id="latest" className="relative z-10 flex h-dvh min-h-[640px] items-center overflow-hidden bg-[#f0f0ee] pb-[12dvh] text-ink">
+      <SelectedWork className="cdw-utr" room="light" />
     </Section>
   );
 }

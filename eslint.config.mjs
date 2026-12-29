@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The agency's cassette shelf, dropped in as delivered (see its README); kept unedited so updates can be copied over.
+    "src/components/selected-work/**",
   ]),
 ]);
 

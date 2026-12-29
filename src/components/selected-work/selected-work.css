@@ -1,0 +1,26 @@
+/* Selected work on CD. Made for a white page. The font comes from the site. */
+.cdw { --cdw-ink: #0b0b0b; --cdw-soft: #5c5c5c; position: relative; width: 100%; height: 100vh; height: 100svh; min-height: 520px; max-height: 1100px; overflow: hidden; background: #fff; color: var(--cdw-ink); }
+.cdw *, .cdw *::before, .cdw *::after { box-sizing: border-box; }
+.cdw-stage { position: absolute; inset: 0; }
+.cdw-stage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; outline: none; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.cdw:has(canvas:focus-visible) .cdw-nav { outline: 2px solid var(--cdw-ink); outline-offset: 6px; }
+.cdw-load { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; color: var(--cdw-soft); }
+.cdw-cap { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: max(2vw, 18px); display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; pointer-events: none; transition: opacity .5s; }
+.cdw-cap.is-waiting { opacity: 0; }
+.cdw-info p { margin: 0; font-size: 16px; line-height: 1.3; color: var(--cdw-soft); }
+.cdw-info h3 { margin: 2px 0 0; font-size: clamp(24px, 2.3vw, 40px); font-weight: 700; line-height: 1.05; letter-spacing: -.045em; color: inherit; }
+.cdw-nav { display: flex; gap: 8px; pointer-events: auto; }
+.cdw-nav button, .cdw-nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: 0; padding: 0 18px; border: 1px solid currentColor; border-radius: 0; background: none; color: var(--cdw-ink); font: inherit; font-size: 16px; line-height: 1.5; text-decoration: none; cursor: pointer; }
+.cdw-nav button { width: 48px; padding: 0; }
+.cdw-nav button:hover, .cdw-nav a[href]:hover { background: var(--cdw-ink); color: #fff; }
+.cdw-nav button:focus-visible, .cdw-nav a:focus-visible { outline: 2px solid var(--cdw-ink); outline-offset: 3px; }
+.cdw-nav a:not([href]) { color: var(--cdw-soft); cursor: default; }
+@media (max-width: 819px) { .cdw { height: min(100svh, 620px); } }
+@media (min-width: 600px) and (max-width: 1100px) and (orientation: portrait) { .cdw { height: min(100svh, 940px); } }
+
+/* only in a browser without WebGL2 */
+.cdw-plain { height: auto; min-height: 0; max-height: none; }
+.cdw-plain ul { list-style: none; margin: 0; padding: 16px; }
+.cdw-plain li { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #dcdcdc; }
+.cdw-plain span { color: var(--cdw-soft); min-width: 10em; }
+.cdw-plain a { color: inherit; font-weight: 700; }

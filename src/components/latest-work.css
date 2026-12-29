@@ -1,0 +1,52 @@
+/* CD shelf (selected-work package) in Latest, in its pale grey room, with a quieter caption in
+   the site's regular weight. */
+/* The section is exactly one screen tall (like Our work); the shelf sits in the middle of it
+   with space above and below. The cases are sized from the shelf's height. */
+@media (min-width: 820px) {
+  .cdw.cdw-utr {
+    height: min(64dvh, 700px);
+    min-height: 460px;
+  }
+}
+
+/* light room: the page around the shelf matches the room's backdrop (0.94, 0.94, 0.935) */
+.cdw.cdw-utr {
+  background: #f0f0ee;
+}
+/* The caption sits below the shelf, clear of the cases, all in the site's main font (Heros). */
+.cdw.cdw-utr {
+  overflow: visible;
+}
+.cdw.cdw-utr .cdw-cap {
+  bottom: auto;
+  top: calc(100% + clamp(8px, 2vh, 24px));
+  gap: 14px;
+}
+.cdw.cdw-utr .cdw-info p {
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+.cdw.cdw-utr .cdw-info h3 {
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: clamp(18px, 1.5vw, 26px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.cdw.cdw-utr .cdw-nav button,
+.cdw.cdw-utr .cdw-nav a {
+  min-height: 38px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+.cdw.cdw-utr .cdw-nav button {
+  width: 40px;
+  min-width: 40px;
+  /* the arrow glyphs sit below the middle of the line: lift them to the box's centre */
+  line-height: 1;
+  padding-bottom: 2px;
+}
+/* the package frames all three buttons while the shelf has keyboard focus; the buttons keep their own focus ring */
+.cdw.cdw-utr:has(canvas:focus-visible) .cdw-nav {
+  outline: none;
+}

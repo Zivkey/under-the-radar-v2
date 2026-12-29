@@ -101,18 +101,6 @@ export const site = {
     ],
   },
 
-  // "Latest" carousel. TODO: real projects and stills.
-  latest: [
-    { title: "Brand Film", client: "Apple", year: "2026", length: "2:40", image: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1000&h=620&fit=crop&q=70&auto=format", alt: "Photographer on a cliff above a sea of clouds" },
-    { title: "Launch Day", client: "Peloton", year: "2026", length: "1:30", image: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1000&h=620&fit=crop&q=70&auto=format", alt: "Clapperboard held up against an open sky" },
-    { title: "Founder Story", client: "Calendly", year: "2025", length: "6:12", image: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1000&h=620&fit=crop&q=70&auto=format", alt: "Projector throwing a beam of light through haze" },
-    { title: "Product Demo", client: "Asana", year: "2025", length: "0:45", image: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1000&h=620&fit=crop&q=70&auto=format", alt: "Cinema entrance lit in red neon at night" },
-    { title: "Docu Ep. 01", client: "Expo", year: "2025", length: "12:08", image: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=1000&h=620&fit=crop&q=70&auto=format", alt: "Audience watching a film in a dark theatre" },
-    { title: "Showreel", client: "Under the Radar", year: "2026", length: "1:58", image: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=1000&h=620&fit=crop&q=70&auto=format", alt: "Vintage film reels and projector equipment" },
-    { title: "Season Opener", client: "Brooklyn Brewery", year: "2025", length: "3:20", image: "/images/hero.jpg", alt: "Skier carving down a bright snowy slope" },
-    { title: "Rebrand Film", client: "Instagram", year: "2024", length: "2:05", image: "/images/work/instagram.jpg", alt: "Instagram wordmark over a snowboarder on a slope" },
-  ],
-
   remarkable: {
     title: ["Remarkable ideas for", "remarkable companies."],
     text: "A creative space for creative people whose quality isn’t driven by luck. It is shaped by working with talent behind Netflix productions and household-name brands producing the best work humanly possible.",
