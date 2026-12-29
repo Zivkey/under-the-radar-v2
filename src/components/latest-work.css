@@ -50,3 +50,7 @@
 .cdw.cdw-utr:has(canvas:focus-visible) .cdw-nav {
   outline: none;
 }
+/* no "Loading" word: the pictures are fetched ahead (ShelfPreloader), and the rare wait shows the plain room */
+.cdw.cdw-utr .cdw-load {
+  display: none;
+}
